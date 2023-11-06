@@ -40,6 +40,26 @@ Inputs are:
 #### Parameters:
 - `subject`: `Node`
 
+## `ValidatableLineEdit`: `LineEdit`
+LineEdit with a [validator].
+
+### Properties
+#### `validator`: [`Validator`]
+
+### Methods
+#### `_init`
+Assigns the style from the [validator] if it exists.
+
+## `ValidatableTextEdit`: `TextEdit`
+TextEdit with a [validator].
+
+### Properties
+#### `validator`: [`Validator`]
+
+### Methods
+#### `_init`
+Assigns the style from the [validator] if it exists.
+
 # Resources
 ## `Protocol`: `Resource`
 Handles form submission and response.
