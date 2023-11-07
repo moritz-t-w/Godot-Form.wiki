@@ -167,3 +167,19 @@ Validates given text against all rules and returns validity
 ##### Parameters:
 - `subject`: `String`
 Text to validate
+
+## `Boundaries`: `Resource`
+An upper and lower bound of an integer value.
+
+### Properties
+#### `min`: `int`
+Lower bound
+#### `max`: `int`
+Upper bound
+
+### Methods
+#### `has`
+-> `bool`
+Determines if the subject is within the boundaries.
+##### Parameters:
+- `subject`: `int`
