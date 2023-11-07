@@ -18,17 +18,17 @@ Connects the `submit_button`'s `pressed` signal to the `submit` method if `submi
 Submits the form data to the protocol.
 
 #### `generate_fields_dict`
--> `Dictionary`
+-> `Dictionary` <br>
 Generates a dictionary of the form data.
 
 ##### Parameters:
-`subject`: `Node` = `self`
-The node to generate the dictionary from.
+- `subject`: `Node` = `self` <br>
+The node to generate the dictionary from. <br>
 This is mainly used for recursion.
 
 #### `is_input`
--> `bool`
-Returns whether the given node is an input.
+-> `bool` <br>
+Returns whether the given node is an input. <br>
 Inputs are:
 - buttons except MenuButton
 - LineEdit
@@ -68,21 +68,18 @@ Assigns the style from the [validator] if it exists.
 ## `Protocol`: `Resource`
 Handles form submission and response.
 
-### Properties
-
 ### Methods
 #### `submit`
--> `int`
+-> `int` <br>
 Submits form data and returns HTTP status code of the response.
 ##### Parameters:
-- `fields`: `Dictionary`
+- `fields`: `Dictionary` <br>
 The output of [`FormContainer.generate_fields_dict`](#generate_fields_dict)
 
 #### `get_value`
--> `Variant`
+-> `Variant` <br>
 Finds the value of the given Node based on its type. <br>
-Throws an error if the type is unknown.
-
+Throws an error if the type is unknown. <br>
 `BaseButton` -> `button_pressed`: `bool` <br>
 `LineEdit` | `TextEdit` -> `text`: `String` <br>
 `Slider` | `SpinBox` -> `value`: `float` <br>
@@ -102,11 +99,11 @@ Validates Text Input according to rules about length and content.
 
 ### Properties
 #### `REGEX_LIB`: `Array[String]`
-A collection of predefined regular expression patterns.
+A collection of predefined regular expression patterns. <br>
 Items correspond to the `PredefinedRegex`
 
 #### `required`:= `false`
-_Input must have a value._
+_Input must have a value._ <br>
 [`min_length`] will be adjusted if needed.
 
 #### `_prev_min_length`:= `0`
@@ -138,9 +135,9 @@ List of prohibited strings.
 Predefined pattern to match against.
 
 #### `Behavior`: `enum`
-0. MUST_MATCH_BOTH<br>
+0. MUST_MATCH_BOTH <br>
 Input must match both the predefined and the custom regex (if both are set)
-1. CAN_MATCH_EITHER<br>
+1. CAN_MATCH_EITHER <br>
 Input can match either the predefined or the custom regex (if at least one is set)
 #### `behavior` := `Behavior.ALLOW`
 How predefined and custom regexes are checked against in relation to each other.
@@ -155,21 +152,21 @@ Don't allow any more than one match.
 ### Methods
 
 #### `_init`
--> `void`
+-> `void` <br>
 Compiles the custom regex
 
 #### `_on_text_changed`
--> `void`
+-> `void` <br>
 Validates given text and updates valid property.
 ##### Parameters:
-- `new_text`: `String`
+- `new_text`: `String` <br>
 New content of the input
 
 #### `validate`
--> `bool`
+-> `bool` <br>
 Validates given text against all rules and returns validity
 ##### Parameters:
-- `subject`: `String`
+- `subject`: `String` <br>
 Text to validate
 
 ## `Boundaries`: `Resource`
@@ -183,7 +180,7 @@ Upper bound
 
 ### Methods
 #### `has`
--> `bool`
+-> `bool` <br>
 Determines if the subject is within the boundaries.
 ##### Parameters:
 - `subject`: `int`
@@ -193,9 +190,9 @@ Determines if the subject is within the boundaries.
 A filter with a blacklist or whitelist of strings
 ### Properties
 #### `Match`: `enum`
-1. ALL<br>
+1. ALL <br>
 All elements must be present
-0. AT_LEAST_ONE<br>
+0. AT_LEAST_ONE <br>
 At least one element must be present
 #### `match` : `Match`
 Match requirement
@@ -206,13 +203,13 @@ The blacklist or whitelist
 ### Methods
 
 #### `is_represented_in`
--> `bool`
+-> `bool` <br>
 Returns wether the subject is represented in the list
 ##### Parameters:
 - `subject`: `String`
 
 #### `size`
--> `int`
+-> `int` <br>
 Returns the output of `elements.size()`
 
 
@@ -237,8 +234,8 @@ Path to private key file
 
 ### Methods
 #### `_init`
--> `void`
-Tries to set [`host_username`](#host_username) based on environment var, if not already seties to set host_username based on environment var, if not already set
+-> `void` <br>
+Tries to set [`host_username`](#host_username) based on environment var, if not already set.
 
 
 ## `HttpProtocol`: [`NetworkProtocol`](#networkprotocol-protocol)
@@ -274,14 +271,14 @@ HTTP Client
 ### Signals
 #### `response_received`
 ##### Parameters:
-- `code` : `int`
+- `code` : `int` <br>
 HTTP Status Code
 - `headers` : `Dictionary`
 - `body` : `PackedByteArray`
 
 ### Methods
 #### `_init`
--> `void`
+-> `void` <br>
 Sets the port to 443 if [`encrypt`](#encrypt) is true, otherwise 80, if it is set to -1.
 
 #### `submit`
@@ -292,15 +289,15 @@ Web export is not supported.
 - `fields`: `Dictionary`
 
 #### `http_client_status_to_string`
--> `String`
-Returns a string representation of the HTTPClient.STATUS_. or "Status: {status}" if the status is not one of the following:
-2. Error resolving host {[host](#host--localhost)}
-4. Error connecting to host {[host](#host--localhost)}:{[port](#port---1)}
-8. Error in HTTP connection
-9. Error in TLS handshake
+-> `String` <br>
+Returns a string representation of the HTTPClient.STATUS_. or "Status: {status}" if the status is not one of the following: <br>
+2. Error resolving host {[host](#host--localhost)} <br>
+4. Error connecting to host {[host](#host--localhost)}:{[port](#port---1)} <br>
+8. Error in HTTP connection <br>
+9. Error in TLS handshake <br>
 
 ##### Parameters:
-- `status`: `int`
+- `status`: `int` <br>
 Status returned by HTTPClient.get_status()
 
 
@@ -331,20 +328,20 @@ Subject line
 
 ### Methods
 #### `submit`
--> `int`
+-> `int` <br>
 Submits form data in an E-Mail to the recipient and returns HTTP status code of the response.
 ##### Parameters:
 - `fields`: `Dictionary`
 
 #### `generate_body`
--> `String`
+-> `String` <br>
 Generates the body for the E-Mail
 ##### Parameters:
-- `fields`: `Dictionary`
+- `fields`: `Dictionary` <br>
 Output of FormContainer.generate_fields_dict() to populate body
 
 #### `type_to_string`
--> `String`
+-> `String` <br>
 Converts a type to a string for use in HTML form. <br>
 TYPE_STRING -> "text" <br>
 TYPE_BOOL -> "checkbox" <br>
@@ -357,7 +354,7 @@ TYPE_NIL -> "text"
 Output of typeof()
 
 #### `get_value`
--> `String`
+-> `String` <br>
 Returns the value of a node as a string for use in the E-Mail body.
 
 ##### Parameters:
@@ -385,24 +382,24 @@ Password at the mail server
 
 ### Methods
 #### `_init`
--> `void`
+-> `void` <br>
 Sets the port based on the security type if it is -1.
 
 #### `submit`
--> `int`
+-> `int` <br>
 Returns [handle_smtp](#handle_smtp)([generate_body](#generate_body)(fields)).
 ##### Parameters:
-- `fields`: `Dictionary`
+- `fields`: `Dictionary` <br>
 Output of FormContainer.generate_fields_dict() to populate body
 
 #### `handle_smtp`
--> `int`
+-> `int` <br>
 Handles the SMTP request and returns the status code.
 ##### Parameters:
-- `body`: `String`
+- `body`: `String` <br>
 E-Mail body
 
-## `MailsendSmtpMailProtocol`: [`SmtpMailProtocol`](#smtpmailprotocol-protocol)
+## `MailsendSmtpMailProtocol`: [`SmtpMailProtocol`](#smtpmailprotocol-protocol) <br>
 Handles form submission and response over the network using [mailsend](https://github.com/muquit/mailsend-go).<br>
 Mailsend must be installed.
 
@@ -420,8 +417,8 @@ Write log messages to this file
 
 ### Methods
 #### `handle_smtp`
--> `int`
+-> `int` <br>
 Calls [mailsend](#mailsend_executable_path--mailsend-go) with the given body and parameters based on the properties and returns the status code.
 ##### Parameters:
-- `body`: `String`
+- `body`: `String` <br>
 E-Mail body
