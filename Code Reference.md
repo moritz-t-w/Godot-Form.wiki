@@ -298,3 +298,60 @@ Returns a string representation of the HTTPClient.STATUS_. or "Status: {status}"
 ##### Parameters:
 - `status`: `int`
 Status returned by HTTPClient.get_status()
+
+
+## `MailProtocol`: [`NetworkProtocol`](#networkprotocol-protocol)
+Handles form submission and response over the network using E-Mail.
+
+### Properties
+#### `BodyFormat`: `enum`
+* HTML <br>
+Stylable HyperText Markup Language Form with disabled inputs
+* PLAIN_TEXT <br>
+{key}: {value}
+* JSON <br>
+JavaScript Object Notation
+#### `body_format` := `BodyFormat.HTML`
+
+#### `css` := `"{addon_path}/styles/default.css"`
+Path to CSS file to use for styling regardless of [`body_format`](#bodyformat-enum)
+
+#### `from_name`: `String`
+Sender name
+#### `from_address`: `String`
+Sender address
+#### `to_address`: `String`
+Recipient address
+#### `subject`: `String`
+Subject line
+
+### Methods
+#### `submit`
+-> `int`
+Submits form data in an E-Mail to the recipient and returns HTTP status code of the response.
+##### Parameters:
+- `fields`: `Dictionary`
+
+#### `generate_body`
+-> `String`
+Generates the body for the E-Mail
+##### Parameters:
+- `fields`: `Dictionary`
+Output of FormContainer.generate_fields_dict() to populate body
+
+#### `type_to_string`
+-> `String`
+Converts a type to a string for use in HTML form. <br>
+TYPE_STRING -> "text" <br>
+TYPE_BOOL -> "checkbox" <br>
+TYPE_INT -> "number" <br>
+TYPE_FLOAT -> "number" <br>
+TYPE_ARRAY -> "select" <br>
+TYPE_NIL -> "text"
+##### Parameters:
+- `type`: `int`
+Output of typeof()
+
+#### `get_value`
+-> `String`
+Returns the value of a node as a string for use in the E-Mail body.
