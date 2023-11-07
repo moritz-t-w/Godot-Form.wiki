@@ -210,3 +210,28 @@ Returns wether the subject is represented in the list
 #### `size`
 -> `int`
 Returns the output of `elements.size()`
+
+
+# Protocols
+
+## `NetworkProtocol`: [`Protocol`](#protocol-resource)
+Handles form submission and response over the network.
+### Properties
+#### `host` := `localhost`
+Target hostname
+#### `port` := `-1`
+Target port
+-1 means "use default port"
+#### `use_host_authentication` := `false`
+Use authentication for [target](#host--localhost)
+#### `host_username` := `""`
+Username at [target](#host--localhost)
+#### `host_password` := `""`
+Password at [target](#host--localhost)
+#### `host_keyfile` := `""`
+Path to private key file
+
+### Methods
+#### `_init`
+-> `void`
+Tries to set [`host_username`](#host_username) based on environment var, if not already seties to set host_username based on environment var, if not already set
