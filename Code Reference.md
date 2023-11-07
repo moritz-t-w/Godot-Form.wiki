@@ -355,3 +355,6 @@ Output of typeof()
 #### `get_value`
 -> `String`
 Returns the value of a node as a string for use in the E-Mail body.
+
+##### Parameters:
+- `subject`: `Node`
