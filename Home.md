@@ -14,7 +14,7 @@ Get a form up and running in 10 steps.
 8. In the inspector of your `FormContainer`, choose and set up a `Protocol`.
     Currently supported protocols are:
     - `HttpProtocol`
-    - `MailsendSmtPMailProtocol`
+    - `MailsendSmtPMailProtocol`<br>
     Of course, you can also implement your own protocol by extending the `Protocol` class or any of its descendants.
 9. In the inspector of each `FormLabel`, set the `Input Required` property if needed.
 10. In the inspector of each input `Control`, set and configure the `Validator` property with rules.
