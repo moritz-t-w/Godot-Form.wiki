@@ -64,6 +64,40 @@ TextEdit with a [validator].
 #### `_init`
 Assigns the style from the [validator] if it exists.
 
+## `FormLabel` : `Label`
+Label for input controls
+
+### Properties
+#### `input`: `Control`
+Input control to label <br>
+Must be an input according to [`FormContainer.is_input`](#is_input)
+
+#### `input_required`:= `false`
+_Input must have value_
+
+#### `required_hint`:= `"*"`
+String to append to label if input_required
+
+#### `Mode`: `enum`
+* SEPARATE <br>
+Display the text as the `label.text`
+* IN_INPUT <br>
+Hide the label and overwrite [`input`](#input-control).`placeholder_text` or for lack thereof, `input.text`
+* HIDDEN <br>
+Hide the label
+#### `mode`:= `Mode.SEPARATE`
+## How to display the label
+
+### Methods
+#### `enter_tree`
+-> `void` <br>
+Sets the label text to the input's name if it is empty
+
+#### `indicate_required`
+-> `void` <br>
+Add or remove the required_hint if input_required
+
+
 # Resources
 ## `Protocol`: `Resource`
 Handles form submission and response.
