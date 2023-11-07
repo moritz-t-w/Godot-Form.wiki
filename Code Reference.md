@@ -92,3 +92,78 @@ Array[{
 	metadata = get_item_metadata(): Variant
 }]
 ```
+
+## `Validator`: `Resource`
+Validates Text Input according to rules about length and content.
+
+### Properties
+#### `REGEX_LIB`: `Array[String]`
+A collection of predefined regular expression patterns.
+Items correspond to the `PredefinedRegex`
+
+#### `required`:= `false`
+_Input must have a value._
+[`min_length`] will be adjusted if needed.
+
+#### `_prev_min_length`:= `0`
+temporary storage of min_length used by the setter of required
+
+#### `min_length`:= `0`
+Minimum length of the input.
+
+#### `word_range`: [`Boundaries`]
+Minimum and Maximum number of matches for \w+ allowed
+
+#### `whitelist`: [`ListFilter`]
+List of allowed strings.
+
+#### `blacklist`: [`ListFilter`]
+List of prohibited strings.
+
+#### `PredefinedRegex`: `enum`
+<ol start="-1">
+	<li>NONE</li>
+	<li>ALPHABETICAL</li>
+	<li>NUMERICAL</li>
+	<li>ALPHANUMERICAL</li>
+	<li>EMAIL_ADDRESS</li>
+	<li>PHONE_NUMBER</li>
+</ol>
+
+#### `predefined` := `PredefinedRegex.NONE`
+Predefined pattern to match against.
+
+#### `Behavior`: `enum`
+0. MUST_MATCH_BOTH<br>
+Input must match both the predefined and the custom regex (if both are set)
+1. CAN_MATCH_EITHER<br>
+Input can match either the predefined or the custom regex (if at least one is set)
+#### `behavior` := `Behavior.ALLOW`
+How predefined and custom regexes are checked against in relation to each other.
+
+#### `custom` := `".*"`
+Custom Pattern to match against.
+#### `normalise` := `false`
+Normalise the case before matching.
+#### `require_single_match` := `false`
+Don't allow any more than one match.
+
+### Methods
+
+#### `_init`
+-> `void`
+Compiles the custom regex
+
+#### `_on_text_changed`
+-> `void`
+Validates given text and updates valid property.
+##### Parameters:
+- `new_text`: `String`
+New content of the input
+
+#### `validate`
+-> `bool`
+Validates given text against all rules and returns validity
+##### Parameters:
+- `subject`: `String`
+Text to validate
