@@ -235,3 +235,66 @@ Path to private key file
 #### `_init`
 -> `void`
 Tries to set [`host_username`](#host_username) based on environment var, if not already seties to set host_username based on environment var, if not already set
+
+
+## `HttpProtocol`: [`NetworkProtocol`](#networkprotocol-protocol)
+Handles form submission and response over the network using HyperText Transfer Protocol <br>
+Web export is not supported. <br>
+Based on tutorial [Godot Docs > Tutorials > Networking > HTTP Client Class](https://docs.godotengine.org/en/stable/tutorials/networking/http_client_class.html#http-client-class)
+### Properties
+#### `encrypt` := `true`
+Use HTTPS
+#### `path` := `"/"`
+Target path
+#### `Method`: `enum`
+* GET
+* HEAD
+* POST
+* PUT
+* DELETE
+* OPTIONS
+* TRACE
+* CONNECT
+* PATCH
+#### `method` := `Method.POST`
+HTTP Method
+#### `headers` := `{}`
+HTTP Headers
+
+#### `http` := `HTTPClient.new()`
+HTTP Client
+
+#### `base_url`: `String`
+{protocol}://{host}
+
+### Signals
+#### `response_received`
+##### Parameters:
+- `code` : `int`
+HTTP Status Code
+- `headers` : `Dictionary`
+- `body` : `PackedByteArray`
+
+### Methods
+#### `_init`
+-> `void`
+Sets the port to 443 if [`encrypt`](#encrypt) is true, otherwise 80, if it is set to -1.
+
+#### `submit`
+Submits form data and returns HTTP status code of the response. <br>
+Web export is not supported.
+
+##### Parameters:
+- `fields`: `Dictionary`
+
+#### `http_client_status_to_string`
+-> `String`
+Returns a string representation of the HTTPClient.STATUS_. or "Status: {status}" if the status is not one of the following:
+2. Error resolving host {[host](#host--localhost)}
+4. Error connecting to host {[host](#host--localhost)}:{[port](#port---1)}
+8. Error in HTTP connection
+9. Error in TLS handshake
+
+##### Parameters:
+- `status`: `int`
+Status returned by HTTPClient.get_status()
