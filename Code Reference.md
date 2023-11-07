@@ -4,7 +4,7 @@ Manages form submission and is intended to contain the form elements.
 
 ### Properties
 
-#### `submit_button`: [`Submit`]
+#### `submit_button`: [`Submit`](#submit-button)
 Calls the `submit()` function when pressed.
 #### `protocol`: [`Protocol`](#protocol-resource)
 Handles the submission of the form.
@@ -39,6 +39,10 @@ Inputs are:
 - GraphEdit
 #### Parameters:
 - `subject`: `Node`
+
+## `Submit`: `Button`
+Button that submits the form data.
+> This class only exists to avoid having to rename a button and to have an icon in the editor
 
 ## `ValidatableLineEdit`: `LineEdit`
 LineEdit with a [validator].
