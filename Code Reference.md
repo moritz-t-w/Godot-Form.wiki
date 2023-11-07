@@ -183,3 +183,30 @@ Upper bound
 Determines if the subject is within the boundaries.
 ##### Parameters:
 - `subject`: `int`
+
+
+## `ListFilter`: `Resource`
+A filter with a blacklist or whitelist of strings
+### Properties
+#### `Match`: `enum`
+1. ALL<br>
+All elements must be present
+0. AT_LEAST_ONE<br>
+At least one element must be present
+#### `match` : `Match`
+Match requirement
+
+#### `elements`: `Array[String]`
+The blacklist or whitelist
+
+### Methods
+
+#### `is_represented_in`
+-> `bool`
+Returns wether the subject is represented in the list
+##### Parameters:
+- `subject`: `String`
+
+#### `size`
+-> `int`
+Returns the output of `elements.size()`
