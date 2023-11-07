@@ -401,3 +401,27 @@ Handles the SMTP request and returns the status code.
 ##### Parameters:
 - `body`: `String`
 E-Mail body
+
+## `MailsendSmtpMailProtocol`: [`SmtpMailProtocol`](#smtpmailprotocol-protocol)
+Handles form submission and response over the network using [mailsend](https://github.com/muquit/mailsend-go).<br>
+Mailsend must be installed.
+
+### Properties
+#### `mailsend_executable_path` := `"mailsend-go"`
+
+#### `debug` := `false`
+Print debug messages
+
+#### `verifyCert` := `false`
+Verify the certificate in connection
+
+#### `log` := `""`
+Write log messages to this file
+
+### Methods
+#### `handle_smtp`
+-> `int`
+Calls [mailsend](#mailsend_executable_path--mailsend-go) with the given body and parameters based on the properties and returns the status code.
+##### Parameters:
+- `body`: `String`
+E-Mail body
