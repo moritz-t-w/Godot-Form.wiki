@@ -358,3 +358,42 @@ Returns the value of a node as a string for use in the E-Mail body.
 
 ##### Parameters:
 - `subject`: `Node`
+
+
+## `SmtpMailProtocol`: [`MailProtocol`](#mailprotocol-protocol)
+Handles form submission and response over the network using Simple Mail Transfer Protocol
+
+### Properties
+#### `SecurityType`: `enum`
+0. NONE
+465. SSL
+587. TLS
+#### `security_type` := `SecurityType.NONE`
+Security Type
+Adjusts the port if it is 0, 465 or 587.
+
+#### `use_authentication` := `true`
+Authenticate with the mail server
+#### `username`: `String`
+Username at the mail server
+#### `password`: `String`
+Password at the mail server
+
+### Methods
+#### `_init`
+-> `void`
+Sets the port based on the security type if it is -1.
+
+#### `submit`
+-> `int`
+Returns [handle_smtp](#handle_smtp)([generate_body](#generate_body)(fields)).
+##### Parameters:
+- `fields`: `Dictionary`
+Output of FormContainer.generate_fields_dict() to populate body
+
+#### `handle_smtp`
+-> `int`
+Handles the SMTP request and returns the status code.
+##### Parameters:
+- `body`: `String`
+E-Mail body
