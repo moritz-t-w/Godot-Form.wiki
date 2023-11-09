@@ -11,9 +11,6 @@ Handles the submission of the form.
 
 ### Methods
 
-#### `_ready`
-Connects the `submit_button`'s `pressed` signal to the `submit` method if `submit_button` is not null.
-
 #### `submit`
 Submits the form data to the protocol.
 
