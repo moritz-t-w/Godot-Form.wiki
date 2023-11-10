@@ -111,6 +111,10 @@ Add or remove the required_hint if input_required
 -> `bool` <br>
 Change style based on validity and return validity or default if input is not validatable
 
+#### `validate_on_input`
+-> `void` <br>
+Indicate validity when the input node recieves a GUI input
+
 ##### Parameters:
 `default` := `true`
 the default value to return if input is not validatable
