@@ -93,7 +93,7 @@ Hide the label and overwrite [`input`](#input-control).`placeholder_text` or for
 * HIDDEN <br>
 Hide the label
 #### `mode`:= `Mode.SEPARATE`
-## How to display the label
+How to display the label
 
 ### Methods
 #### `enter_tree`
