@@ -12,13 +12,14 @@ Handles the submission of the form.
 ### Methods
 
 #### `submit`
-Submits the form data to the protocol.
+Submits the form data to the protocol if the data is valid.
 
 #### `generate_fields_dict`
 -> `Dictionary` <br>
 Generates a dictionary of the form data.
 
 ##### Parameters:
+- `include_labels` := `false` <br>
 - `subject`: `Node` = `self` <br>
 The node to generate the dictionary from. <br>
 This is mainly used for recursion.
@@ -72,6 +73,15 @@ Must be an input according to [`FormContainer.is_input`](#is_input)
 #### `input_required`:= `false`
 _Input must have value_
 
+#### `invalid_style`: `StyleBox`
+The style to apply to the input if invalid
+
+#### `valid_style`: `StyleBox`
+The style to apply to the input if valid
+
+#### `_valid_style`: `StyleBox`
+Internal storage for valid_style
+
 #### `required_hint`:= `"*"`
 String to append to label if input_required
 
@@ -94,6 +104,21 @@ Sets the label text to the input's name if it is empty
 -> `void` <br>
 Add or remove the required_hint if input_required
 
+#### `indicate_validity`
+-> `bool` <br>
+Change style based on validity and return validity or default if input is not validatable
+
+##### Parameters:
+`default` := `true`
+the default value to return if input is not validatable
+
+#### `has_property`
+-> `bool` <br>
+Return validity of "Subject has property_name and it is not a method"
+
+##### Parameters:
+`subject` := `Object`
+`property_name` := `String`
 
 # Resources
 ## `Protocol`: `Resource`
