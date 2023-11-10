@@ -20,6 +20,12 @@ Generates a dictionary of the form data.
 
 ##### Parameters:
 - `include_labels` := `false` <br>
+```
+if include_labels:
+	return { { "label": ..., "input": ... }, ... }
+else:
+	return { input, ... }
+```
 - `subject`: `Node` = `self` <br>
 The node to generate the dictionary from. <br>
 This is mainly used for recursion.
