@@ -16,7 +16,9 @@ Submits the form data to the protocol if the data is valid.
 
 #### `generate_fields_dict`
 -> `Dictionary` <br>
-Generates a dictionary of the form data.
+Generates a dictionary of the form data. <br>
+If a key with the same name already exists, the instance id is joined with an underscore to the key. <br>
+Example of a key with instance id: `"Input_29460792527"` <br>
 
 ##### Parameters:
 - `include_labels` := `false` <br>
@@ -29,6 +31,9 @@ else:
 - `subject`: `Node` = `self` <br>
 The node to generate the dictionary from. <br>
 This is mainly used for recursion.
+- `fields` := `{}` <br>
+The dictionary to add the fields to. <br>
+This is mainly used for recursion. <br>
 
 #### `is_input`
 -> `bool` <br>
