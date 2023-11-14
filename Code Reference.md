@@ -35,6 +35,13 @@ This is mainly used for recursion.
 The dictionary to add the fields to. <br>
 This is mainly used for recursion. <br>
 
+### `generate_unique_key`
+ -> `StringName`
+Generates a unique key for the subject to be used in the object.
+#### Parameters:
+- `subject`: `Node`
+- `object`: `Dictionary`
+
 #### `is_input`
 -> `bool` <br>
 Returns whether the given node is an input. <br>
