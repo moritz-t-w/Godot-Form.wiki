@@ -135,6 +135,12 @@ Return validity of "Subject has property_name and it is not a method"
 `subject` := `Object`
 `property_name` := `String`
 
+#### `_on_gui_input`
+-> `void` <br>
+Indicate validity on GUI input if event is relevant and validate_on_input
+##### Parameters:
+`event` := `InputEvent`
+
 # Resources
 ## `Protocol`: `Resource`
 Handles form submission and response.
