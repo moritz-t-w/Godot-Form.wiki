@@ -2,6 +2,7 @@
   <img src="https://raw.githubusercontent.com/moritz-t-w/Godot-Form-AL/main/icon.svg" alt="Icon"> <br>
   Godot Form Plugin
 </h1>
+
 ## Quick Start
 Get a form up and running in 10 steps.
 ### Installing the plugin
