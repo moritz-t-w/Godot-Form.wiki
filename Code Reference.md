@@ -61,24 +61,24 @@ Button that submits the form data.
 > This class only exists to avoid having to rename a button and to have an icon in the editor
 
 ## `ValidatableLineEdit`: `LineEdit`
-LineEdit with a [validator].
+LineEdit with a [validator](#validator-resource)
 
 ### Properties
-#### `validator`: [`Validator`]
+#### `validator`: [`Validator`](#validator-resource)
 
 ### Methods
 #### `_init`
-Assigns the style from the [validator] if it exists.
+Assigns the style from the [validator](#validator-resource) if it exists.
 
 ## `ValidatableTextEdit`: `TextEdit`
-TextEdit with a [validator].
+TextEdit with a [validator](#validator-resource)
 
 ### Properties
-#### `validator`: [`Validator`]
+#### `validator`: [`Validator`](#validator-resource)
 
 ### Methods
 #### `_init`
-Assigns the style from the [validator] if it exists.
+Assigns the style from the [validator](#validator-resource) if it exists.
 
 ## `FormLabel` : `Label`
 Label for input controls
@@ -188,7 +188,7 @@ Items correspond to the `PredefinedRegex`
 
 #### `required`:= `false`
 _Input must have a value._ <br>
-[`min_length`] will be adjusted if needed.
+[`min_length`](#min_length-0) will be adjusted if needed.
 
 #### `_prev_min_length`:= `0`
 temporary storage of min_length used by the setter of required
@@ -196,13 +196,13 @@ temporary storage of min_length used by the setter of required
 #### `min_length`:= `0`
 Minimum length of the input.
 
-#### `word_range`: [`Boundaries`]
+#### `word_range`: [`Boundaries`](#boundaries-resource)
 Minimum and Maximum number of matches for \w+ allowed
 
-#### `whitelist`: [`ListFilter`]
+#### `whitelist`: [`ListFilter`](#listfilter-resource)
 List of allowed strings.
 
-#### `blacklist`: [`ListFilter`]
+#### `blacklist`: [`ListFilter`](#listfilter-resource)
 List of prohibited strings.
 
 #### `PredefinedRegex`: `enum`
