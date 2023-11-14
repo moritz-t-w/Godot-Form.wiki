@@ -3,6 +3,11 @@
   Godot Form Plugin
 </h1>
 
+## Requirements
+- Godot 4.1 or higher
+> Godot 4.0 might work, but is not tested.
+- For [`MailsendSmtPMailProtocol`](https://github.com/moritz-t-w/Godot-Form-AL/wiki/Code-Reference#mailsendsmtpmailprotocol-smtpmailprotocol-): [mailsend-go](https://github.com/muquit/mailsend-go) or [mailsend](https://github.com/muquit/mailsend)
+
 ## Quick Start
 Get a form up and running in 10 steps.
 ### Installing the plugin
