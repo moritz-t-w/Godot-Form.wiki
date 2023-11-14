@@ -1,6 +1,6 @@
 # Nodes
-## `FormContainer`: `Container`
-Manages form submission and is intended to contain the form elements.
+## `Form`: `Control`
+Manages form submission and is intended to contain the form elements and contains the is_input() method.
 
 ### Properties
 
@@ -86,7 +86,7 @@ Label for input controls
 ### Properties
 #### `input`: `Control`
 Input control to label <br>
-Must be an input according to [`FormContainer.is_input`](#is_input)
+Must be an input according to [`Form.is_input`](#is_input)
 
 #### `input_required`:= `false`
 _Input must not be empty_
@@ -158,7 +158,7 @@ Handles form submission and response.
 Submits form data and returns HTTP status code of the response.
 ##### Parameters:
 - `fields`: `Dictionary` <br>
-The output of [`FormContainer.generate_fields_dict`](#generate_fields_dict)
+The output of [`Form.generate_fields_dict`](#generate_fields_dict)
 
 #### `get_value`
 -> `Variant` <br>
@@ -324,7 +324,7 @@ File name scheme. Available variables:
 Saves form data to a new file according to the `file_name_scheme` and returns 200.
 
 ### Parameters
-- `fields`: Dictionary - The output of `FormContainer.generate_fields_dict()`.
+- `fields`: Dictionary - The output of `Form.generate_fields_dict()`.
 
 ## `NetworkProtocol`: [`Protocol`](#protocol-resource)
 Handles form submission and response over the network.
@@ -449,7 +449,7 @@ Submits form data in an E-Mail to the recipient and returns HTTP status code of 
 Generates the body for the E-Mail
 ##### Parameters:
 - `fields`: `Dictionary` <br>
-Output of FormContainer.generate_fields_dict() to populate body
+Output of Form.generate_fields_dict() to populate body
 
 #### `type_to_string`
 -> `String` <br>
@@ -501,7 +501,7 @@ Sets the port based on the security type if it is -1.
 Returns [handle_smtp](#handle_smtp)([generate_body](#generate_body)(fields)).
 ##### Parameters:
 - `fields`: `Dictionary` <br>
-Output of FormContainer.generate_fields_dict() to populate body
+Output of Form.generate_fields_dict() to populate body
 
 #### `handle_smtp`
 -> `int` <br>
