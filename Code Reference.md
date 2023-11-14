@@ -286,6 +286,33 @@ Returns the output of `elements.size()`
 
 # Protocols
 
+# `FileProtocol`: [`Protocol`](#protocol-resource)
+Handles form submission to a JSON file.
+# Properties
+
+## `target_dir`
+Directory to save responses to.
+
+## `file_name_scheme`
+File name scheme. Available variables:
+- `{hash}`: Hash of the form data.
+- `{id}`: Number of existing files in the target directory + 1.
+- `{year}`: Current year.
+- `{month}`: Current month.
+- `{day}`: Current day.
+- `{weekday}`: Current weekday.
+- `{hour}`: Current hour.
+- `{minute}`: Current minute.
+- `{second}`: Current second.
+
+# Methods
+
+## `submit(fields: Dictionary) -> int`
+Saves form data to a new file according to the `file_name_scheme` and returns 200.
+
+### Parameters
+- `fields`: Dictionary - The output of `FormContainer.generate_fields_dict()`.
+
 ## `NetworkProtocol`: [`Protocol`](#protocol-resource)
 Handles form submission and response over the network.
 ### Properties
