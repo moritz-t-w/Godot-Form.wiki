@@ -28,4 +28,5 @@ As an alternative to [Git Submodule](#git-submodule) you can also use `git-subtr
 git subtree add --prefix addons/form https://github.com/moritz-t-w/Godot-Form.git
 ```
 ## Manual (not recommended)
-You can also download the [latest release](https://github.com/moritz-t-w/Godot-Form/releases/latest) and extract it into your project's `addons` folder. This is not recommended, because it won't be updated automatically.
+You can also download the [latest release](https://github.com/moritz-t-w/Godot-Form/releases/latest) and extract it into your project's `addons` folder. This is not recommended, because it won't be updated automatically. <br>
+Alternatively you can [download](https://github.com/moritz-t-w/Godot-Form-AL/releases/download/latest/addons.zip) the compressed `addons` folder from the [latest release](https://github.com/moritz-t-w/Godot-Form-AL/releases/latest) of this repository and unzip it into your project's root folder.
