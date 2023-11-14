@@ -109,7 +109,7 @@ How to display the label
 ### Methods
 #### `enter_tree`
 -> `void` <br>
-Sets the label text to the input's name if it is empty
+Sets the label text to the input's name if it is empty and runs necessary setters
 
 #### `indicate_required`
 -> `void` <br>
