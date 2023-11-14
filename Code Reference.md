@@ -84,9 +84,6 @@ Must be an input according to [`FormContainer.is_input`](#is_input)
 #### `input_required`:= `false`
 _Input must not be empty_
 
-## `input_must_be_true`:= `true`
-_Input value must be true or non-boolean_
-
 #### `invalid_style`: `StyleBox`
 The style to apply to the input if invalid
 
