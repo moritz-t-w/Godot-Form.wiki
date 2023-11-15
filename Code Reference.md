@@ -84,6 +84,20 @@ Assigns the style from the [validator](#validator-resource) if it exists.
 Label for input controls
 
 ### Properties
+#### `input_path`: `NodePath`
+Path to input control <br>
+Allowed types:
+* `CheckBox`
+* `CheckButton`
+* `OptionButton`
+* `Submit`
+* `LineEdit`
+* `TextEdit`
+* `ItemList`
+* `Slider`
+* `SpinBox`
+* `GraphEdit`
+
 #### `input`: `Control`
 Input control to label <br>
 Must be an input according to [`Form.is_input`](#is_input)
