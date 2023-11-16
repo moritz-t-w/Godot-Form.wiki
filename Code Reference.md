@@ -98,9 +98,12 @@ Allowed types:
 * `SpinBox`
 * `GraphEdit`
 
+#### `_input_path`: `NodePath`
+Internal storage for input_path
+
 #### `input`: `Control`
 Input control to label <br>
-Must be an input according to [`Form.is_input`](#is_input)
+Must be an input according to [`Form.is_input`](#is_input) or `null`
 
 #### `input_required`:= `false`
 _Input must not be empty_
