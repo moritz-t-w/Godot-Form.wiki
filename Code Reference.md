@@ -169,6 +169,28 @@ Indicate validity on GUI input if event is relevant and validate_on_input
 ## `Protocol`: `Resource`
 Handles form submission and response.
 
+### Properties
+#### `SHELL_BLACKLIST`: `String`
+Characters other than escape characters that can do bad things within a quoted shell command argument.
+
+#### `SHELL_WHITELIST`: `String`
+Characters that are probably fine inside a quoted shell command argument.
+
+#### `Sanitization`: `enum`
+* NONE <br>
+No sanitization is performed.
+Only do this if you are holding your user at gunpoint to ensure they don't do anything malicious.
+* SHELL_ESCAPE <br>
+Metacharacters that work inside quotes are escaped.
+This might not be completely safe.
+* SHELL_BLACKLIST <br>
+Metacharacters that work inside quotes are removed.
+* SHELL_WHITELIST <br>
+Only definetly safe characters are kept.
+See SHELL_WHITELIST
+* ALPHANUMERIC <br>
+Only Alphanumeric characters are kept.
+
 ### Methods
 #### `submit`
 -> `int` <br>
@@ -194,6 +216,20 @@ Array[{
 	metadata = get_item_metadata(): Variant
 }]
 ```
+
+#### `sanitize`
+-> `Variant` <br>
+Sanitizes subject according to the selected sanitization method.
+- `subject`: `Variant` <br>
+Any Variant that needs to be sanitized. <br>
+Dictionaries and Arrays are sanitized recursively. <br>
+Any other type will be returned as is. <br>
+- `jail` := `[]` <br>
+Stores every instance of every character that was caught by the sanitization in order of appearance.
+- `sanitization_override` := `sanitization` <br>
+The sanitization method to use.
+- `sanitize_keys` := `false` <br>
+Whether to sanitize Dictionary keys. Note that this is passed down recursively.
 
 ## `Validator`: `Resource`
 Validates Text Input according to rules about length and content.
