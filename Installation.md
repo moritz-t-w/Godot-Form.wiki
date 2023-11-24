@@ -1,5 +1,5 @@
 ## ~~Asset Library~~
-~~[Asset Library Page](https://godotengine.org/asset-library/asset/9752)~~ <br>
+~~[Asset Library Page](https://godotengine.org/asset-library/asset/2362)~~ <br>
 ~~You can install this Plugin from the Godot Asset Library by searching "Godot Form" in the Asset Library tab in the Godot Editor.~~
 ## Git
 There is a separate Repository for the non Asset Library version, where the code is not inside of `addons/form` to make it easier to work with, especially with git.
