@@ -133,7 +133,14 @@ How to display the label
 ### Methods
 #### `enter_tree`
 -> `void` <br>
-Sets the label text to the input's name if it is empty and runs necessary setters
+Sets the label text to the input's name if it is empty and connects signals
+
+#### `update_display_mode`
+-> `void` <br>
+Update label display mode based on visibility <br>
+* If the label is visible and the mode is either [`Mode`](#mode-enum).`IN_INPUT` or [`Mode`](#mode-enum).`HIDDEN`, the mode is set to [`Mode`](#mode-enum).`SEPARATE`.
+* If the label is not visible and the mode is [`Mode`](#mode-enum).`SEPARATE`, the mode is set to [`Mode`](#mode-enum).`HIDDEN`.
+* Else the mode setter is run (`mode = mode`).
 
 #### `indicate_required`
 -> `void` <br>
