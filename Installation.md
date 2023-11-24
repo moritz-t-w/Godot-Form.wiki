@@ -7,9 +7,9 @@ When using git you will unfortunately get additional files in the root of the pr
 ### Clone
 You can also clone this repo into your project's folder like so:
 ```bash
-git clone https://github.com/moritz-t-w/Godot-Form-AL.git .
+git clone https://github.com/moritz-t-w/Godot-Form.git .
 ```
 ## Manual (not recommended)
-You can also [download](https://github.com/moritz-t-w/Godot-Form-AL/releases/download/latest/addons.zip) the compressed `addons` folder from the [latest release](https://github.com/moritz-t-w/Godot-Form-AL/releases/latest) and unzip it into your project's root folder. <br>
+You can also [download](https://github.com/moritz-t-w/Godot-Form/releases/download/latest/addons.zip) the compressed `addons` folder from the [latest release](https://github.com/moritz-t-w/Godot-Form/releases/latest) and unzip it into your project's root folder. <br>
 If you don't trust me (which you shouldn't) you can also download the source code from the release page.
 > This is not recommended because you will have to manually update the plugin.
