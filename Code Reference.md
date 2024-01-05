@@ -344,7 +344,8 @@ File name scheme. Available variables:
 
 # Methods
 
-## `submit(fields: Dictionary) -> int`
+## `submit`
+-> `int` <br>
 Saves form data to a new file according to the `file_name_scheme` and returns 200.
 
 ### Parameters
